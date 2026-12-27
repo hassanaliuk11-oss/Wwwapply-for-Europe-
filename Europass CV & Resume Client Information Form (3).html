@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Europass CV / Resume — Client Information Form</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        euBlue: '#003399',
+                        euDark: '#002266',
+                        euGold: '#FFCC00',
+                        euLight: '#EEF2FF',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f4f6fa;
+            scroll-behavior: smooth;
+        }
+        .form-card {
+            background: #ffffff;
+            border-radius: 1rem;
+            box-shadow: 0 4px 20px -2px rgba(0, 51, 153, 0.06);
+            border: 1px solid #e2e8f0;
+            transition: box-shadow 0.2s ease;
+        }
+        .form-card:hover {
+            box-shadow: 0 8px 25px -4px rgba(0, 51, 153, 0.1);
+        }
+        .section-badge {
+            background-color: #003399;
+            color: #FFCC00;
+            width: 2rem;
+            height: 2rem;
+            border-radius: 0.5rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+        }
+        .input-field {
+            width: 100%;
+            padding: 0.65rem 0.9rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 0.5rem;
+            font-size: 0.92rem;
+            color: #1e293b;
+            background-color: #f8fafc;
+            transition: all 0.2s ease;
+        }
+        .input-field:focus {
+            outline: none;
+            border-color: #003399;
+            background-color: #ffffff;
+            box-shadow: 0 0 0 3px rgba(0, 51, 153, 0.12);
+        }
+        .input-label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 0.35rem;
+        }
+        /* Clean styling for Google Translate Widget */
+        .goog-te-banner-frame.skiptranslate, .goog-te-gadget-icon {
+            display: none !important;
+        }
+        body {
+            top: 0px !important;
+        }
+        .goog-te-gadget-simple {
+            background-color: rgba(255, 255, 255, 0.15) !important;
+            border: 1px solid rgba(255, 255, 255, 0.3) !important;
+            border-radius: 9999px !important;
+            padding: 4px 10px !important;
+            font-size: 12px !important;
+            color: #ffffff !important;
+            display: inline-flex !important;
+            align-items: center !important;
+        }
+        .goog-te-gadget-simple span, .goog-te-gadget-simple a {
+            color: #ffffff !important;
+            text-decoration: none !important;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased pb-16 overflow-x-hidden">
+
+    <!-- Top EU Official Banner & Branding Header -->
+    <header class="bg-gradient-to-r from-[#002266] via-[#003399] to-[#0044cc] text-white shadow-lg sticky top-0 z-40">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- Left: Brand + EU Flag SVG -->
+            <div class="flex items-center gap-3">
+                <!-- Official EU Flag Inspired SVG Logo -->
+                <div class="bg-white/10 p-1.5 rounded-lg border border-white/20 backdrop-blur-sm">
+                    <svg width="46" height="30" viewBox="0 0 81 54" xmlns="http://www.w3.org/2000/svg" class="rounded-sm shadow-sm">
+                        <rect width="81" height="54" fill="#003399"/>
+                        <g fill="#FFCC00" transform="translate(40.5,27)">
+                            <!-- 12 Stars in a Circle -->
+                            <g id="s">
+                                <g transform="translate(0,-18)">
+                                    <polygon points="0,-3.2 0.9,-0.9 3.2,-0.9 1.3,0.6 2,2.9 0,1.5 -2,2.9 -1.3,0.6 -3.2,-0.9 -0.9,-0.9"/>
+                                </g>
+                            </g>
+                            <use href="#s" transform="rotate(30)"/>
+                            <use href="#s" transform="rotate(60)"/>
+                            <use href="#s" transform="rotate(90)"/>
+                            <use href="#s" transform="rotate(120)"/>
+                            <use href="#s" transform="rotate(150)"/>
+                            <use href="#s" transform="rotate(180)"/>
+                            <use href="#s" transform="rotate(210)"/>
+                            <use href="#s" transform="rotate(240)"/>
+                            <use href="#s" transform="rotate(270)"/>
+                            <use href="#s" transform="rotate(300)"/>
+                            <use href="#s" transform="rotate(330)"/>
+                        </g>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-lg font-bold tracking-tight leading-tight flex items-center gap-2">
+                        Europass Resume Services & Consultant
+                    </h1>
+                    <p class="text-[11px] sm:text-xs text-blue-200">Official-Style European CV & Schengen Application Support</p>
+                </div>
+            </div>
+            <!-- Right: Quick Contact Pills & Language Translator -->
+            <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto justify-start sm:justify-end">
+                <!-- Built-in Instant Language Switcher (Works Everywhere + RTL Support) -->
+                <select id="instantLangSelect" onchange="changeInstantLanguage(this.value)"
+                        class="bg-white text-euBlue text-xs font-bold px-3 py-1.5 rounded-full shadow border border-white/40 cursor-pointer focus:outline-none">
+                    <option value="en">🇬🇧 English</option>
+                    <option value="ur">🇵🇰 اردو (Urdu)</option>
+                    <option value="ps">🇦🇫 پښتو (Pashto)</option>
+                    <option value="sd">🇵🇰 سنڌي (Sindhi)</option>
+                    <option value="ar">🇸🇦 العربية (Arabic)</option>
+                    <option value="hi">🇮🇳 हिन्दी (Hindi)</option>
+                    <option value="de">🇩🇪 Deutsch (German)</option>
+                    <option value="fr">🇫🇷 Français (French)</option>
+                    <option value="it">🇮🇹 Italiano (Italian)</option>
+                    <option value="es">🇪🇸 Español (Spanish)</option>
+                </select>
+                <a href="https://wa.me/966577098319?text=Hello%20Europass%20Resume%20Services%2C%20I%20would%20like%20to%20order%20a%20CV%2FResume." target="_blank"
+                   class="inline-flex items-center gap-1.5 bg-green-500 hover:bg-green-600 text-white text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-full shadow transition">
+                    <i class="fa-brands fa-whatsapp text-base"></i>
+                    <span class="hidden sm:inline">+966 57 709 8319</span>
+                    <span class="sm:hidden">WhatsApp</span>
+                </a>
+                <a href="mailto:europasscvresume@gmail.com"
+                   class="inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 text-white border border-white/25 text-xs sm:text-sm font-medium px-3 py-1.5 rounded-full transition">
+                    <i class="fa-solid fa-envelope"></i>
+                    <span class="hidden md:inline">europasscvresume@gmail.com</span>
+                    <span class="md:hidden">Email</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Title Card -->
+    <section class="max-w-5xl mx-auto px-4 mt-8 mb-6">
+        <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-blue-100 relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-48 h-48 bg-blue-50 rounded-full -mr-16 -mt-16 opacity-70 pointer-events-none"></div>
+            <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div>
+                    <div class="inline-flex items-center gap-2 bg-blue-50 text-euBlue text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-3 border border-blue-200">
+                        <!-- Schengen / Euro Globe Icon SVG -->
+                        <svg class="w-4 h-4 text-euBlue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                        </svg>
+                        Schengen & European Union Format
+                    </div>
+                    <h2 id="heroTitle" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                        EUROPASS CV / RESUME
+                    </h2>
+                    <p id="heroSubtitle" class="text-base sm:text-lg font-medium text-euBlue mt-1">
+                        Complete Client Information Form
+                    </p>
+                    <p id="heroDesc" class="text-sm text-slate-600 mt-3 max-w-2xl leading-relaxed">
+                        Please provide the information below so we can design your professional European / Europass CV. For any field that does not apply to you, simply enter <strong>N/A</strong>. Once completed, click <strong>Send via WhatsApp</strong> or <strong>Send via Email</strong> at the bottom of the form.
+                    </p>
+                </div>
+
+                <!-- Right Emblem Cluster: Euro & Schengen Badges -->
+                <div class="flex md:flex-col items-center gap-3 shrink-0">
+                    <!-- Euro Emblem SVG -->
+                    <div class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 shadow-sm">
+                        <div class="w-9 h-9 rounded-full bg-euBlue flex items-center justify-center text-euGold font-extrabold text-xl shadow-inner">
+                            &euro;
+                        </div>
+                        <div class="text-left">
+                            <div class="text-xs font-bold text-slate-800 leading-none">EUROPASS</div>
+                            <div class="text-[10px] text-slate-500 mt-0.5">Standard Format</div>
+                        </div>
+                    </div>
+                    <!-- Schengen Emblem SVG -->
+                    <div class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 shadow-sm">
+                        <div class="w-9 h-9 rounded-full bg-blue-100 border border-euBlue/30 flex items-center justify-center text-euBlue">
+                            <i class="fa-solid fa-passport text-lg"></i>
+                        </div>
+                        <div class="text-left">
+                            <div class="text-xs font-bold text-slate-800 leading-none">SCHENGEN</div>
+                            <div class="text-[10px] text-slate-500 mt-0.5">Visa &amp; Work Ready</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Form -->
+    <form id="europassForm" class="max-w-5xl mx-auto px-4 space-y-6">
+
+        <!-- 1. Personal Information -->
+        <div class="form-card p-5 sm:p-7">
+            <div class="flex items-center gap-3 border-b border-slate-100 pb-4 mb-5">
+                <span class="section-badge">1</span>
+                <div>
+                    <h3 class="text-lg font-bold text-slate-900">Personal Information</h3>
+                    <p class="text-xs text-slate-500">Basic contact and identity details for your CV header</p>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div>
+                    <label class="input-label">Full Name *</label>
+                    <input type="text" name="Full Name" class="input-field" placeholder="e.g. Muhammad Ali" required>
+                </div>
+                <div>
+                    <label class="input-label">Father's Name (if required)</label>
+                    <input type="text" name="Father's Name" class="input-field" placeholder="Enter father's name or N/A">
+                </div>
+                <div>
+                    <label class="input-label">Date of Birth</label>
+                    <input type="date" name="Date of Birth" class="input-field">
+                </div>
+                <div>
+                    <label class="input-label">Gender (optional)</label>
+                    <select name="Gender" class="input-field">
+                        <option value="">Select gender...</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other / Prefer not to say">Other / Prefer not to say</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="input-label">Nationality *</label>
+                    <input type="text" name="Nationality" class="input-field" placeholder="e.g. Pakistani" required>
+                </div>
+                <div>
+                    <label class="input-label">Current Country *</label>
+                    <input type="text" name="Current Country" class="input-field" placeholder="e.g. Saudi Arabia / Pakistan" required>
+                </div>
+                <div>
+                    <label class="input-label">Current City *</label>
+                    <input type="text" name="Current City" class="input-field" placeholder="e.g. Riyadh / Karachi" required>
+                </div>
+                <div class="md:col-span-2">
+                    <label class="input-label">Complete Address</label>
+                    <input type="text" name="Complete Address" class="input-field" placeholder="Street, District, Area">
+                </div>
+                <div>
+                    <label class="input-label">Postal Code</label>
+                    <input type="text" name="Postal Code" class="input-field" placeholder="e.g. 11564 or N/A">
+                </div>
+                <div>
+                    <label class="input-label">Mobile / WhatsApp Number *</label>
+                    <input type="tel" name="Mobile / WhatsApp" class="input-field" placeholder="+966 5X XXX XXXX" required>
+                </div>
+                <div>
+                    <label class="input-label">Email Address *</label>
+                    <input type="email" name="Email Address" class="input-field" placeholder="you@example.com" required>
+                </div>
+                <div>
+                    <label class="input-label">LinkedIn Profile Link (optional)</label>
+                    <input type="url" name="LinkedIn Profile" class="input-field" placeholder="https://linkedin.com/in/...">
+                </div>
+                <div class="md:col-span-2">
+                    <label class="input-label">Personal Website / Portfolio (optional)</label>
+                    <input type="url" name="Personal Website" class="input-field" placeholder="https://... or N/A">
+                </div>
+                <!-- Passport Size Photo Upload -->
+                <div class="md:col-span-2 lg:col-span-3 pt-2 border-t border-slate-100 mt-1">
+                    <label class="input-label">Passport Size Photo (optional)</label>
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-4 bg-slate-50 p-4 rounded-xl border border-dashed border-slate-300">
+                        <div class="relative shrink-0">
+                            <img id="photoPreview" src="https://placehold.co/110x135/e2e8f0/475569?text=Photo" alt="Passport Photo Preview"
+                                 class="w-24 h-28 object-cover rounded-lg border-2 border-white shadow-sm bg-slate-200">
+                        </div>
+                        <div class="flex-1 space-y-2">
+                            <input type="file" id="passportPhoto" accept="image/*" onchange="previewPassportPhoto(event)"
+                                   class="block w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-euBlue file:text-white hover:file:bg-euDark cursor-pointer">
+                            <div class="flex items-center gap-3">
+                                <button type="button" id="removePhotoBtn" onclick="removePassportPhoto()" class="hidden text-xs text-red-600 hover:underline font-medium">
+                                    <i class="fa-solid fa-trash"></i> Remove Photo
+                                </button>
+                                <span id="photoFileName" class="text-[11px] text-slate-500">JPG, PNG (Max 5MB). Preview your photo here.</span>
+                            </div>
+                            <p class="text-[11px] text-amber-700 bg-amber-50 border border-amber-200 rounded-md px-2.5 py-1.5 inline-flex items-start gap-1.5">
+                                <i class="fa-solid fa-circle-info mt-0.5"></i>
+                                <span>Note: Because WhatsApp &amp; Email links cannot auto-attach files directly from the browser, please attach this same photo manually in the WhatsApp chat or Email after it opens.</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Passport & Work Status -->
+        <div class="form-card p-5 sm:p-7">
+            <div class="flex items-center gap-3 border-b border-slate-100 pb-4 mb-5">
+                <span class="section-badge">2</span>
+                <div>
+                    <h3 class="text-lg font-bold text-slate-900">Passport &amp; Work Status</h3>
+                    <p class="text-xs text-slate-500">Travel document and European work authorization details</p>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div>
+                    <label class="input-label">Passport Number (only if required)</label>
+                    <input type="text" name="Passport Number" class="input-field" placeholder="Enter number or N/A">
+                </div>
+                <div>
+                    <label class="input-label">Passport Expiry Date</label>
+                    <input type="date" name="Passport Expiry Date" class="input-field">
+                </div>
+                <div>
+                    <label class="input-label">Current Visa / Residence Status</label>
+                    <input type="text" name="Current Visa / Residence Status" class="input-field" placeholder="e.g. Iqama / Work Visa / Citizen">
+                </div>
+                <div>
+                    <label class="input-label">Do you have a European Work Permit?</label>
+                    <select name="European Work Permit" class="input-field">
+                        <option value="No">No</option>
+                        <option value="Yes">Yes</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="input-label">Right to work in any European country?</label>
+                    <select name="Right to work in Europe" class="input-field">
+                        <option value="No">No</option>
+                        <option value="Yes">Yes</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="input-label">Do you require Visa Sponsorship?</label>
+                    <select name="Require Visa Sponsorship" class="input-field">
+                        <option value="Yes">Yes</option>
+                        <option value="No">No</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Career Objective -->
+        <div class="form-card p-5 sm:p-7">
+            <div class="flex items-center gap-3 border-b border-slate-100 pb-4 mb-5">
+                <span class="section-badge">3</span>
+                <div>
+                    <h3 class="text-lg font-bold text-slate-900">Career Objective</h3>
+                    <p class="text-xs text-slate-500">Target country, job position, and employment preferences</p>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div>
+                    <label class="input-label">Which country do you want to work in? *</label>
+                    <input type="text" name="Target Country" class="input-field" placeholder="e.g. Germany, Italy, Poland, All Europe" required>
+                </div>
+                <div>
+                    <label class="input-label">Which position are you applying for? *</label>
+                    <input type="text" name="Target Position" class="input-field" placeholder="e.g. Heavy Driver, Electrician, Waiter" required>
+                </div>
+                <div>
+                    <label class="input-label">Which industry do you prefer?</label>
+                    <input type="text" name="Preferred Industry" class="input-field" placeholder="e.g. Logistics, Construction, Hospitality">
+                </div>
+                <div>
+                    <label class="input-label">Application Type</label>
+                    <select name="Application Type" class="input-field">
+                        <option value="Job">Job</option>
+                        <option value="Apprenticeship / Ausbildung">Apprenticeship / Ausbildung</option>
+                        <option value="Study">Study</option>
+                        <option value="Internship">Internship</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="input-label">Willing to relocate to Europe?</label>
+                    <select name="Willing to Relocate" class="input-field">
+                        <option value="Yes">Yes</option>
+                        <option value="No">No</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="input-label">Availability</label>
+                    <select name="Availability" class="input-field">
+                        <option value="Full-time">Full-time</option>
+                        <option value="Part-time">Part-time</option>
+                        <option value="Both Full-time & Part-time">Both Full-time &amp; Part-time</option>
+                    </select>
+                </div>
+                <div class="md:col-span-2 lg:col-span-3">
+                    <label class="input-label">Expected Salary (if required)</label>
+                    <input type="text" name="Expected Salary" class="input-field" placeholder="e.g. EUR 2,000/month or Negotiable / N/A">
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. Work Experience (Dynamic Repeatable Section) -->
+        <div class="form-card p-5 sm:p-7">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4 mb-5">
+                <div class="flex items-center gap-3">
+                    <span class="section-badge">4</span>
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900">Work Experience</h3>
+                        <p class="text-xs text-slate-500">Provide separate details for each company or job</p>
+                    </div>
+                </div>
+                <button type="button" onclick="addExperience()" class="inline-flex items-center gap-1.5 text-xs font-semibold bg-euLight text-euBlue hover:bg-blue-100 px-3 py-2 rounded-lg border border-blue-200 transition">
+                    <i class="fa-solid fa-plus"></i> Add Another Job
+                </button>
+            </div>
+            <div id="experienceContainer" class="space-y-5">
+                <div class="experience-item bg-slate-50 p-4 rounded-xl border border-slate-200 relative">
+                    <div class="text-xs font-bold text-euBlue uppercase tracking-wide mb-3">Job Experience #1</div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                        <div>
+                            <label class="input-label">Job Title / Designation</label>
+                            <input type="text" data-field="Job Title" class="input-field bg-white" placeholder="e.g. Warehouse Supervisor">
+                        </div>
+                        <div>
+                            <label class="input-label">Company Name</label>
+                            <input type="text" data-field="Company Name" class="input-field bg-white" placeholder="Company Ltd.">
+                        </div>
+                        <div>
+                            <label class="input-label">Company Address / City</label>
+                            <input type="text" data-field="Company City" class="input-field bg-white" placeholder="e.g. Jeddah">
+                        </div>
+                        <div>
+                            <label class="input-label">Country</label>
+                            <input type="text" data-field="Country" class="input-field bg-white" placeholder="e.g. Saudi Arabia">
+                        </div>
+                        <div>
+                            <label class="input-label">Starting Date (Month / Year)</label>
+                            <input type="text" data-field="Start Date" class="input-field bg-white" placeholder="e.g. Jan 2021">
+                        </div>
+                        <div>
+                            <label class="input-label">Ending Date (Month / Year)</label>
+                            <input type="text" data-field="End Date" class="input-field bg-white" placeholder="e.g. Present / Dec 2024">
+                        </div>
+                        <div>
+                            <label class="input-label">Currently working there?</label>
+                            <select data-field="Currently Working" class="input-field bg-white">
+                                <option value="No">No</option>
+                                <option value="Yes">Yes</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="input-label">Total Years of Experience</label>
+                            <input type="text" data-field="Total Years" class="input-field bg-white" placeholder="e.g. 3.5 Years">
+                        </div>
+                        <div>
+                            <label class="input-label">Experience Certificate Available?</label>
+                            <select data-field="Certificate Available" class="input-field bg-white">
+                                <option value="Yes">Yes</option>
+                                <option value="No">No</option>
+                            </select>
+                        </div>
+                        <div class="md:col-span-2 lg:col-span-3">
+                            <label class="input-label">Main Responsibilities (at least 5 points)</label>
+                            <textarea data-field="Responsibilities" rows="3" class="input-field bg-white" placeholder="- Responsibility 1&#10;- Responsibility 2&#10;- Responsibility 3&#10;- Responsibility 4&#10;- Responsibility 5"></textarea>
+                        </div>
+                        <div class="md:col-span-2 lg:col-span-3">
+                            <label class="input-label">Professional Achievements</label>
+                            <input type="text" data-field="Achievements" class="input-field bg-white" placeholder="e.g. Employee of the Month, improved efficiency by 20%">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. Education & Qualification (Dynamic Repeatable Section) -->
+        <div class="form-card p-5 sm:p-7">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4 mb-5">
+                <div class="flex items-center gap-3">
+                    <span class="section-badge">5</span>
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900">Education &amp; Qualification</h3>
+                        <p class="text-xs text-slate-500">Provide details for each degree, diploma, or certificate</p>
+                    </div>
+                </div>
+                <button type="button" onclick="addEducation()" class="inline-flex items-center gap-1.5 text-xs font-semibold bg-euLight text-euBlue hover:bg-blue-100 px-3 py-2 rounded-lg border border-blue-200 transition">
+                    <i class="fa-solid fa-plus"></i> Add Another Degree
+                </button>
+            </div>
+            <div id="educationContainer" class="space-y-5">
+                <div class="education-item bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <div class="text-xs font-bold text-euBlue uppercase tracking-wide mb-3">Education #1</div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                        <div>
+                            <label class="input-label">Degree / Certificate Name</label>
+                            <input type="text" data-field="Degree" class="input-field bg-white" placeholder="e.g. Bachelor of Computer Science">
+                        </div>
+                        <div>
+                            <label class="input-label">School / College / University Name</label>
+                            <input type="text" data-field="Institute" class="input-field bg-white" placeholder="Institute Name">
+                        </div>
+                        <div>
+                            <label class="input-label">Board / University</label>
+                            <input type="text" data-field="Board/University" class="input-field bg-white" placeholder="e.g. University of Punjab">
+                        </div>
+                        <div>
+                            <label class="input-label">City</label>
+                            <input type="text" data-field="City" class="input-field bg-white" placeholder="e.g. Lahore">
+                        </div>
+                        <div>
+                            <label class="input-label">Country</label>
+                            <input type="text" data-field="Country" class="input-field bg-white" placeholder="e.g. Pakistan">
+                        </div>
+                        <div>
+                            <label class="input-label">Starting Year</label>
+                            <input type="text" data-field="Starting Year" class="input-field bg-white" placeholder="e.g. 2018">
+                        </div>
+                        <div>
+                            <label class="input-label">Completion Year</label>
+                            <input type="text" data-field="Completion Year" class="input-field bg-white" placeholder="e.g. 2022">
+                        </div>
+                        <div>
+                            <label class="input-label">Grade / Division / CGPA</label>
+                            <input type="text" data-field="Grade/CGPA" class="input-field bg-white" placeholder="e.g. 3.6/4.0 or A Grade">
+                        </div>
+                        <div>
+                            <label class="input-label">Major Subject / Specialization</label>
+                            <input type="text" data-field="Major" class="input-field bg-white" placeholder="e.g. Software Engineering">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. Professional Training & Certifications -->
+        <div class="form-card p-5 sm:p-7">
+            <div class="flex items-center gap-3 border-b border-slate-100 pb-4 mb-5">
+                <span class="section-badge">6</span>
+                <div>
+                    <h3 class="text-lg font-bold text-slate-900">Professional Training &amp; Certifications</h3>
+                    <p class="text-xs text-slate-500">Short courses, diplomas, technical trainings, or safety certifications</p>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div>
+                    <label class="input-label">Course / Certificate Name</label>
+                    <input type="text" name="Course Name" class="input-field" placeholder="e.g. OSHA Safety / Electrician Diploma">
+                </div>
+                <div>
+                    <label class="input-label">Institute Name</label>
+                    <input type="text" name="Training Institute" class="input-field" placeholder="Institute or Platform Name">
+                </div>
+                <div>
+                    <label class="input-label">Course Duration</label>
+                    <input type="text" name="Course Duration" class="input-field" placeholder="e.g. 6 Months / 40 Hours">
+                </div>
+                <div>
+                    <label class="input-label">Starting Date</label>
+                    <input type="text" name="Training Start Date" class="input-field" placeholder="MM/YYYY">
+                </div>
+                <div>
+                    <label class="input-label">Completion Date</label>
+                    <input type="text" name="Training Completion Date" class="input-field" placeholder="MM/YYYY">
+                </div>
+                <div>
+                    <label class="input-label">Certificate Number (if required)</label>
+                    <input type="text" name="Certificate Number" class="input-field" placeholder="Enter ID or N/A">
+                </div>
+                <div class="md:col-span-2 lg:col-span-3">
+                    <label class="input-label">Online Certificate Link (optional)</label>
+                    <input type="url" name="Online Certificate Link" class="input-field" placeholder="https://... or N/A">
+                </div>
+            </div>
+        </div>
+
+        <!-- 7. Language Skills -->
+        <div class="form-card p-5 sm:p-7">
+            <div class="flex items-center gap-3 border-b border-slate-100 pb-4 mb-5">
+                <span class="section-badge">7</span>
+                <div>
+                    <h3 class="text-lg font-bold text-slate-900">Language Skills</h3>
+                    <p class="text-xs text-slate-500">CEFR Levels: A1 Beginner • A2 Elementary • B1 Intermediate • B2 Upper Intermediate • C1 Advanced • C2 Proficient</p>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-4">
+                <div>
+                    <label class="input-label">Mother Tongue</label>
+                    <input type="text" name="Mother Tongue" class="input-field" placeholder="e.g. Urdu / Punjabi / Arabic">
+                </div>
+                <div>
+                    <label class="input-label">English (L/R/S/W)</label>
+                    <input type="text" name="English Level" class="input-field" placeholder="e.g. Listening: B2, Read: B2, Speak: B1, Write: B2">
+                </div>
+                <div>
+                    <label class="input-label">German (L/R/S/W)</label>
+                    <input type="text" name="German Level" class="input-field" placeholder="e.g. A1 / N/A">
+                </div>
+                <div>
+                    <label class="input-label">Italian (L/R/S/W)</label>
+                    <input type="text" name="Italian Level" class="input-field" placeholder="e.g. A2 / N/A">
+                </div>
+                <div>
+                    <label class="input-label">French (L/R/S/W)</label>
+                    <input type="text" name="French Level" class="input-field" placeholder="e.g. B1 / N/A">
+                </div>
+                <div>
+                    <label class="input-label">Arabic (L/R/S/W)</label>
+                    <input type="text" name="Arabic Level" class="input-field" placeholder="e.g. Fluent / B2 / N/A">
+                </div>
+                <div class="md:col-span-2">
+                    <label class="input-label">Other Languages (with Listening / Reading / Speaking / Writing)</label>
+                    <input type="text" name="Other Languages" class="input-field" placeholder="e.g. Spanish A1 or N/A">
+                </div>
+                <div>
+                    <label class="input-label">Language Certificate (IELTS / Goethe / Telc / etc.)</label>
+                    <input type="text" name="Language Certificate" class="input-field" placeholder="e.g. IELTS 6.5 / N/A">
+                </div>
+            </div>
+        </div>
+
+        <!-- 8. Professional Skills -->
+        <div class="form-card p-5 sm:p-7">
+            <div class="flex items-center gap-3 border-b border-slate-100 pb-4 mb-5">
+                <span class="section-badge">8</span>
+                <div>
+                    <h3 class="text-lg font-bold text-slate-900">Professional Skills</h3>
+                    <p class="text-xs text-slate-500">Select all skills that apply to you and add custom ones below</p>
+                </div>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 mb-4 text-sm">
+                <label class="flex items-center gap-2 bg-slate-50 p-2 rounded-lg border border-slate-200 cursor-pointer hover:bg-blue-50">
+                    <input type="checkbox" name="skill_cb" value="Customer Service" class="accent-euBlue w-4 h-4"> Customer Service
+                </label>
+                <label class="flex items-center gap-2 bg-slate-50 p-2 rounded-lg border border-slate-200 cursor-pointer hover:bg-blue-50">
+                    <input type="checkbox" name="skill_cb" value="Communication Skills" class="accent-euBlue w-4 h-4"> Communication
+                </label>
+                <label class="flex items-center gap-2 bg-slate-50 p-2 rounded-lg border border-slate-200 cursor-pointer hover:bg-blue-50">
+                    <input type="checkbox" name="skill_cb" value="Teamwork" class="accent-euBlue w-4 h-4"> Teamwork
+                </label>
+                <label class="flex items-center gap-2 bg-slate-50 p-2 rounded-lg border border-slate-200 cursor-pointer hover:bg-blue-50">
+                    <input type="checkbox" name="skill_cb" value="Time Management" class="accent-euBlue w-4 h-4"> Time Management
+                </label>
+                <label class="flex items-center gap-2 bg-slate-50 p-2 rounded-lg border border-slate-200 cursor-pointer hover:bg-blue-50">
+                    <input type="checkbox" name="skill_cb" value="Problem Solving" class="accent-euBlue w-4 h-4"> Problem Solving
+                </label>
+                <label class="flex items-center gap-2 bg-slate-50 p-2 rounded-lg border border-slate-200 cursor-pointer hover:bg-blue-50">
+                    <input type="checkbox" name="skill_cb" value="Driving Skills" class="accent-euBlue w-4 h-4"> Driving Skills
+                </label>
+                <label class="flex items-center gap-2 bg-slate-50 p-2 rounded-lg border border-slate-200 cursor-pointer hover:bg-blue-50">
+                    <input type="checkbox" name="skill_cb" value="Electrical Work" class="accent-euBlue w-4 h-4"> Electrical Work
+                </label>
+                <label class="flex items-center gap-2 bg-slate-50 p-2 rounded-lg border border-slate-200 cursor-pointer hover:bg-blue-50">
+                    <input type="checkbox" name="skill_cb" value="Construction Work" class="accent-euBlue w-4 h-4"> Construction Work
+                </label>
+                <label class="flex items-center gap-2 bg-slate-50 p-2 rounded-lg border border-slate-200 cursor-pointer hover:bg-blue-50">
+                    <input type="checkbox" name="skill_cb" value="Computer Operating" class="accent-euBlue w-4 h-4"> Computer Operating
+                </label>
+                <label class="flex items-center gap-2 bg-slate-50 p-2 rounded-lg border border-slate-200 cursor-pointer hover:bg-blue-50">
+                    <input type="checkbox" name="skill_cb" value="Data Entry" class="accent-euBlue w-4 h-4"> Data Entry
+                </label>
+                <label class="flex items-center gap-2 bg-slate-50 p-2 rounded-lg border border-slate-200 cursor-pointer hover:bg-blue-50">
+                    <input type="checkbox" name="skill_cb" value="Microsoft Office" class="accent-euBlue w-4 h-4"> Microsoft Office
+                </label>
+                <label class="flex items-center gap-2 bg-slate-50 p-2 rounded-lg border border-slate-200 cursor-pointer hover:bg-blue-50">
+                    <input type="checkbox" name="skill_cb" value="Graphic Designing" class="accent-euBlue w-4 h-4"> Graphic Designing
+                </label>
+                <label class="flex items-center gap-2 bg-slate-50 p-2 rounded-lg border border-slate-200 cursor-pointer hover:bg-blue-50">
+                    <input type="checkbox" name="skill_cb" value="Management Skills" class="accent-euBlue w-4 h-4"> Management Skills
+                </label>
+                <label class="flex items-center gap-2 bg-slate-50 p-2 rounded-lg border border-slate-200 cursor-pointer hover:bg-blue-50">
+                    <input type="checkbox" name="skill_cb" value="Machine Operating" class="accent-euBlue w-4 h-4"> Machine Operating
+                </label>
+                <label class="flex items-center gap-2 bg-slate-50 p-2 rounded-lg border border-slate-200 cursor-pointer hover:bg-blue-50">
+                    <input type="checkbox" name="skill_cb" value="Quality Control" class="accent-euBlue w-4 h-4"> Quality Control
+                </label>
+                <label class="flex items-center gap-2 bg-slate-50 p-2 rounded-lg border border-slate-200 cursor-pointer hover:bg-blue-50">
+                    <input type="checkbox" name="skill_cb" value="Warehouse Operations" class="accent-euBlue w-4 h-4"> Warehouse Ops
+                </label>
+            </div>
+            <div>
+                <label class="input-label">Other Job-Specific Skills</label>
+                <textarea name="Other Professional Skills" rows="2" class="input-field" placeholder="Write any additional skills relevant to your job..."></textarea>
+            </div>
+        </div>
+
+        <!-- 9. Digital & Computer Skills -->
+        <div class="form-card p-5 sm:p-7">
+            <div class="flex items-center gap-3 border-b border-slate-100 pb-4 mb-5">
+                <span class="section-badge">9</span>
+                <div>
+                    <h3 class="text-lg font-bold text-slate-900">Digital &amp; Computer Skills</h3>
+                    <p class="text-xs text-slate-500">Rate your proficiency (e.g. Basic, Intermediate, Advanced, or N/A)</p>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div>
+                    <label class="input-label">Microsoft Word</label>
+                    <input type="text" name="MS Word" class="input-field" placeholder="Basic / Good / Advanced / N/A">
+                </div>
+                <div>
+                    <label class="input-label">Microsoft Excel</label>
+                    <input type="text" name="MS Excel" class="input-field" placeholder="Basic / Good / Advanced / N/A">
+                </div>
+                <div>
+                    <label class="input-label">Microsoft PowerPoint</label>
+                    <input type="text" name="MS PowerPoint" class="input-field" placeholder="Basic / Good / Advanced / N/A">
+                </div>
+                <div>
+                    <label class="input-label">Internet Browsing</label>
+                    <input type="text" name="Internet Browsing" class="input-field" placeholder="Basic / Good / Advanced / N/A">
+                </div>
+                <div>
+                    <label class="input-label">Email Communication</label>
+                    <input type="text" name="Email Communication" class="input-field" placeholder="Basic / Good / Advanced / N/A">
+                </div>
+                <div>
+                    <label class="input-label">Computer Software (ERP/POS/etc.)</label>
+                    <input type="text" name="Computer Software" class="input-field" placeholder="List software or N/A">
+                </div>
+                <div>
+                    <label class="input-label">Graphic Design</label>
+                    <input type="text" name="Graphic Design" class="input-field" placeholder="e.g. Photoshop, Canva or N/A">
+                </div>
+                <div>
+                    <label class="input-label">Social Media Management</label>
+                    <input type="text" name="Social Media Management" class="input-field" placeholder="Basic / Good / Advanced / N/A">
+                </div>
+                <div>
+                    <label class="input-label">Other Digital Skills</label>
+                    <input type="text" name="Other Digital Skills" class="input-field" placeholder="Any other tools or N/A">
+                </div>
+            </div>
+        </div>
+
+        <!-- 10. Driving Licence -->
+        <div class="form-card p-5 sm:p-7">
+            <div class="flex items-center gap-3 border-b border-slate-100 pb-4 mb-5">
+                <span class="section-badge">10</span>
+                <div>
+                    <h3 class="text-lg font-bold text-slate-900">Driving Licence</h3>
+                    <p class="text-xs text-slate-500">Details of your local or international driving licence</p>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div>
+                    <label class="input-label">Driving Licence Available?</label>
+                    <select name="Driving Licence Available" class="input-field">
+                        <option value="No">No</option>
+                        <option value="Yes">Yes</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="input-label">Licence Category</label>
+                    <input type="text" name="Licence Category" class="input-field" placeholder="e.g. Car / Heavy Truck / LTV / HTV">
+                </div>
+                <div>
+                    <label class="input-label">Licence Number (optional)</label>
+                    <input type="text" name="Licence Number" class="input-field" placeholder="Enter number or N/A">
+                </div>
+                <div>
+                    <label class="input-label">Issuing Country</label>
+                    <input type="text" name="Licence Country" class="input-field" placeholder="e.g. Saudi Arabia / Pakistan">
+                </div>
+                <div>
+                    <label class="input-label">Issue Date</label>
+                    <input type="text" name="Licence Issue Date" class="input-field" placeholder="DD/MM/YYYY">
+                </div>
+                <div>
+                    <label class="input-label">Expiry Date</label>
+                    <input type="text" name="Licence Expiry Date" class="input-field" placeholder="DD/MM/YYYY">
+                </div>
+                <div>
+                    <label class="input-label">International Driving Permit?</label>
+                    <select name="International Driving Permit" class="input-field">
+                        <option value="No">No</option>
+                        <option value="Yes">Yes</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="input-label">Total Driving Experience</label>
+                    <input type="text" name="Total Driving Experience" class="input-field" placeholder="e.g. 5 Years">
+                </div>
+            </div>
+        </div>
+
+        <!-- 11. Additional Information -->
+        <div class="form-card p-5 sm:p-7">
+            <div class="flex items-center gap-3 border-b border-slate-100 pb-4 mb-5">
+                <span class="section-badge">11</span>
+                <div>
+                    <h3 class="text-lg font-bold text-slate-900">Additional Information</h3>
+                    <p class="text-xs text-slate-500">Projects, awards, references, hobbies, and extra qualifications</p>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="input-label">Professional Projects</label>
+                    <textarea name="Professional Projects" rows="2" class="input-field" placeholder="Describe key projects or N/A"></textarea>
+                </div>
+                <div>
+                    <label class="input-label">Awards &amp; Achievements</label>
+                    <textarea name="Awards & Achievements" rows="2" class="input-field" placeholder="List awards or N/A"></textarea>
+                </div>
+                <div>
+                    <label class="input-label">Publications</label>
+                    <input type="text" name="Publications" class="input-field" placeholder="Enter details or N/A">
+                </div>
+                <div>
+                    <label class="input-label">Volunteer Experience</label>
+                    <input type="text" name="Volunteer Experience" class="input-field" placeholder="Enter details or N/A">
+                </div>
+                <div>
+                    <label class="input-label">Internships</label>
+                    <input type="text" name="Internships" class="input-field" placeholder="Enter details or N/A">
+                </div>
+                <div>
+                    <label class="input-label">Hobbies &amp; Interests</label>
+                    <input type="text" name="Hobbies & Interests" class="input-field" placeholder="e.g. Reading, Travelling, Sports">
+                </div>
+                <div>
+                    <label class="input-label">References (Name, Position, Company, Contact)</label>
+                    <textarea name="References" rows="2" class="input-field" placeholder="Available upon request OR enter details"></textarea>
+                </div>
+                <div>
+                    <label class="input-label">Additional Qualifications</label>
+                    <textarea name="Additional Qualifications" rows="2" class="input-field" placeholder="Any extra details or N/A"></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- 12. Professional Profile -->
+        <div class="form-card p-5 sm:p-7">
+            <div class="flex items-center gap-3 border-b border-slate-100 pb-4 mb-5">
+                <span class="section-badge">12</span>
+                <div>
+                    <h3 class="text-lg font-bold text-slate-900">Professional Profile (Summary)</h3>
+                    <p class="text-xs text-slate-500">Write 4 to 6 lines about your profession, experience, core skills, and why you want to work in Europe</p>
+                </div>
+            </div>
+            <textarea name="Professional Profile" rows="4" class="input-field" placeholder="Example: Dedicated and hardworking Heavy Vehicle Driver with over 6 years of experience in GCC countries..."></textarea>
+        </div>
+
+        <!-- 13. Documents Required -->
+        <div class="form-card p-5 sm:p-7 bg-blue-50/40 border-blue-200">
+            <div class="flex items-center gap-3 border-b border-blue-100 pb-4 mb-4">
+                <span class="section-badge">13</span>
+                <div>
+                    <h3 class="text-lg font-bold text-slate-900">Documents Required Checklist</h3>
+                    <p class="text-xs text-slate-600">After submitting this form, please send clear photos or PDFs of the following documents on WhatsApp or Email:</p>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 text-sm text-slate-700">
+                <div class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-euBlue"></i> Recent Professional Photograph (optional)</div>
+                <div class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-euBlue"></i> Educational Certificates</div>
+                <div class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-euBlue"></i> Diploma / Degree Certificates</div>
+                <div class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-euBlue"></i> Experience Certificates</div>
+                <div class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-euBlue"></i> Professional Training Certificates</div>
+                <div class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-euBlue"></i> Language Certificates</div>
+                <div class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-euBlue"></i> Driving Licence</div>
+                <div class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-euBlue"></i> Previous CV / Resume</div>
+                <div class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-euBlue"></i> Portfolio / LinkedIn Profile Link</div>
+            </div>
+        </div>
+
+        <!-- 14. CV Language & Format -->
+        <div class="form-card p-5 sm:p-7">
+            <div class="flex items-center gap-3 border-b border-slate-100 pb-4 mb-5">
+                <span class="section-badge">14</span>
+                <div>
+                    <h3 class="text-lg font-bold text-slate-900">CV Language &amp; Format</h3>
+                    <p class="text-xs text-slate-500">Choose your preferred language and CV layout</p>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div>
+                    <label class="input-label">Which language do you want your CV in?</label>
+                    <select name="CV Language" class="input-field">
+                        <option value="English">English</option>
+                        <option value="German (Deutsch)">German (Deutsch)</option>
+                        <option value="Italian (Italiano)">Italian (Italiano)</option>
+                        <option value="French (Français)">French (Français)</option>
+                        <option value="Spanish (Español)">Spanish (Español)</option>
+                        <option value="Other European Language">Other European Language</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="input-label">Required Format (select one or more)</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm mt-1">
+                        <label class="flex items-center gap-2"><input type="checkbox" name="format_cb" value="Europass CV" class="accent-euBlue" checked> Europass CV</label>
+                        <label class="flex items-center gap-2"><input type="checkbox" name="format_cb" value="Professional European CV" class="accent-euBlue"> Professional European CV</label>
+                        <label class="flex items-center gap-2"><input type="checkbox" name="format_cb" value="ATS-Friendly Resume" class="accent-euBlue"> ATS-Friendly Resume</label>
+                        <label class="flex items-center gap-2"><input type="checkbox" name="format_cb" value="Europass CV with Photograph" class="accent-euBlue"> With Photograph</label>
+                        <label class="flex items-center gap-2"><input type="checkbox" name="format_cb" value="Europass CV without Photograph" class="accent-euBlue"> Without Photograph</label>
+                        <label class="flex items-center gap-2"><input type="checkbox" name="format_cb" value="One Page CV" class="accent-euBlue"> One Page CV</label>
+                        <label class="flex items-center gap-2"><input type="checkbox" name="format_cb" value="Two Pages CV" class="accent-euBlue"> Two Pages CV</label>
+                        <label class="flex items-center gap-2"><input type="checkbox" name="format_cb" value="Cover Letter" class="accent-euBlue"> Cover Letter</label>
+                        <label class="flex items-center gap-2"><input type="checkbox" name="format_cb" value="Motivation Letter" class="accent-euBlue"> Motivation Letter</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 15. Additional Services Available -->
+        <div class="form-card p-5 sm:p-7 border-blue-200 bg-gradient-to-br from-white to-blue-50/40">
+            <div class="flex items-center gap-3 border-b border-blue-100 pb-4 mb-5">
+                <span class="section-badge">15</span>
+                <div>
+                    <h3 class="text-lg font-bold text-slate-900">Additional Services Available</h3>
+                    <p class="text-xs text-slate-500">Select any extra professional services you would like to order along with your CV</p>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
+                <label class="flex items-start gap-3 bg-white p-3.5 rounded-xl border border-slate-200 cursor-pointer hover:border-euBlue hover:shadow-sm transition">
+                    <input type="checkbox" name="service_cb" value="Cover Letter Writing" class="accent-euBlue w-4 h-4 mt-0.5">
+                    <div>
+                        <div class="font-bold text-sm text-slate-800 flex items-center gap-1.5">
+                            <i class="fa-solid fa-file-pen text-euBlue"></i> Cover Letter
+                        </div>
+                        <div class="text-xs text-slate-500 mt-0.5">Tailored European job cover &amp; motivation letters</div>
+                    </div>
+                </label>
+                <label class="flex items-start gap-3 bg-white p-3.5 rounded-xl border border-slate-200 cursor-pointer hover:border-euBlue hover:shadow-sm transition">
+                    <input type="checkbox" name="service_cb" value="Experience Certificate Formatting" class="accent-euBlue w-4 h-4 mt-0.5">
+                    <div>
+                        <div class="font-bold text-sm text-slate-800 flex items-center gap-1.5">
+                            <i class="fa-solid fa-certificate text-euBlue"></i> Experience Certificate
+                        </div>
+                        <div class="text-xs text-slate-500 mt-0.5">Professional drafting &amp; formatting assistance</div>
+                    </div>
+                </label>
+                <label class="flex items-start gap-3 bg-white p-3.5 rounded-xl border border-slate-200 cursor-pointer hover:border-euBlue hover:shadow-sm transition">
+                    <input type="checkbox" name="service_cb" value="Website Design" class="accent-euBlue w-4 h-4 mt-0.5">
+                    <div>
+                        <div class="font-bold text-sm text-slate-800 flex items-center gap-1.5">
+                            <i class="fa-solid fa-globe text-euBlue"></i> Website Designs
+                        </div>
+                        <div class="text-xs text-slate-500 mt-0.5">Modern personal &amp; business websites</div>
+                    </div>
+                </label>
+                <label class="flex items-start gap-3 bg-white p-3.5 rounded-xl border border-slate-200 cursor-pointer hover:border-euBlue hover:shadow-sm transition">
+                    <input type="checkbox" name="service_cb" value="Portfolio Design" class="accent-euBlue w-4 h-4 mt-0.5">
+                    <div>
+                        <div class="font-bold text-sm text-slate-800 flex items-center gap-1.5">
+                            <i class="fa-solid fa-briefcase text-euBlue"></i> Portfolio Designs
+                        </div>
+                        <div class="text-xs text-slate-500 mt-0.5">Showcase your work in a clean digital portfolio</div>
+                    </div>
+                </label>
+            </div>
+            <div>
+                <label class="input-label">Notes / Requirements for Extra Services (optional)</label>
+                <textarea name="Extra Service Notes" rows="2" class="input-field bg-white" placeholder="Briefly describe what you need for your Cover Letter, Experience Certificate, Website, or Portfolio..."></textarea>
+            </div>
+        </div>
+
+        <!-- Declaration & Submit Actions -->
+        <div class="form-card p-6 sm:p-8 bg-gradient-to-br from-white to-blue-50/70 border-2 border-euBlue/20">
+            <p class="text-xs sm:text-sm text-slate-600 mb-5 flex items-start gap-2">
+                <i class="fa-solid fa-shield-halved text-euBlue mt-0.5 text-base"></i>
+                <span><strong>Note:</strong> Please ensure all provided information is accurate and genuine. The applicant is solely responsible for any incorrect or misleading details.</span>
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <!-- WhatsApp Submit -->
+                <button type="button" onclick="sendViaWhatsApp()"
+                    class="flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white font-bold py-3.5 px-5 rounded-xl shadow-md hover:shadow-lg transition text-sm sm:text-base">
+                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                    Send via WhatsApp
+                </button>
+                <!-- Email Submit -->
+                <button type="button" onclick="sendViaEmail()"
+                    class="flex items-center justify-center gap-2 bg-euBlue hover:bg-euDark text-white font-bold py-3.5 px-5 rounded-xl shadow-md hover:shadow-lg transition text-sm sm:text-base">
+                    <i class="fa-solid fa-envelope text-lg"></i>
+                    Send via Email
+                </button>
+                <!-- Copy Details -->
+                <button type="button" onclick="copyFormDetails()"
+                    class="flex items-center justify-center gap-2 bg-slate-700 hover:bg-slate-800 text-white font-semibold py-3.5 px-5 rounded-xl shadow-md hover:shadow-lg transition text-sm sm:text-base">
+                    <i class="fa-solid fa-copy text-lg"></i>
+                    Copy Full Form
+                </button>
+            </div>
+        </div>
+
+    </form>
+
+    <!-- Footer -->
+    <footer class="max-w-5xl mx-auto px-4 mt-10 text-center text-xs text-slate-500">
+        <p class="font-semibold text-slate-700">Europass Resume Services &amp; Consultant</p>
+        <p class="mt-1">
+            WhatsApp: <a href="https://wa.me/966577098319" class="text-green-600 font-semibold hover:underline">+966 57 709 8319</a>
+            &nbsp;|&nbsp;
+            Email: <a href="mailto:europasscvresume@gmail.com" class="text-euBlue font-semibold hover:underline">europasscvresume@gmail.com</a>
+        </p>
+    </footer>
+
+    <!-- Toast Notification Box -->
+    <div id="toast" class="fixed bottom-6 right-6 bg-slate-900 text-white px-5 py-3 rounded-xl shadow-2xl text-sm font-medium transform translate-y-20 opacity-0 transition-all duration-300 z-50 flex items-center gap-2">
+        <i class="fa-solid fa-circle-check text-green-400"></i>
+        <span id="toastMsg">Notification</span>
+    </div>
+
+    <script>
+        let expCount = 1;
+        let eduCount = 1;
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        function previewPassportPhoto(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById('photoPreview').src = e.target.result;
+                document.getElementById('photoFileName').textContent = 'Selected: ' + file.name;
+                document.getElementById('removePhotoBtn').classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function removePassportPhoto() {
+            document.getElementById('passportPhoto').value = '';
+            document.getElementById('photoPreview').src = 'https://placehold.co/110x135/e2e8f0/475569?text=Photo';
+            document.getElementById('photoFileName').textContent = 'JPG, PNG (Max 5MB). Preview your photo here.';
+            document.getElementById('removePhotoBtn').classList.add('hidden');
+        }
+
+        function addExperience() {
+            expCount++;
+            const container = document.getElementById('experienceContainer');
+            const div = document.createElement('div');
+            div.className = 'experience-item bg-slate-50 p-4 rounded-xl border border-slate-200 relative';
+            div.innerHTML = `
+                <div class="flex justify-between items-center mb-3">
+                    <div class="text-xs font-bold text-euBlue uppercase tracking-wide">Job Experience #${expCount}</div>
+                    <button type="button" onclick="this.closest('.experience-item').remove()" class="text-xs text-red-500 hover:underline font-medium">
+                        <i class="fa-solid fa-trash"></i> Remove
+                    </button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                    <div><label class="input-label">Job Title / Designation</label><input type="text" data-field="Job Title" class="input-field bg-white"></div>
+                    <div><label class="input-label">Company Name</label><input type="text" data-field="Company Name" class="input-field bg-white"></div>
+                    <div><label class="input-label">Company Address / City</label><input type="text" data-field="Company City" class="input-field bg-white"></div>
+                    <div><label class="input-label">Country</label><input type="text" data-field="Country" class="input-field bg-white"></div>
+                    <div><label class="input-label">Starting Date (Month / Year)</label><input type="text" data-field="Start Date" class="input-field bg-white"></div>
+                    <div><label class="input-label">Ending Date (Month / Year)</label><input type="text" data-field="End Date" class="input-field bg-white"></div>
+                    <div><label class="input-label">Currently working there?</label><select data-field="Currently Working" class="input-field bg-white"><option value="No">No</option><option value="Yes">Yes</option></select></div>
+                    <div><label class="input-label">Total Years of Experience</label><input type="text" data-field="Total Years" class="input-field bg-white"></div>
+                    <div><label class="input-label">Experience Certificate Available?</label><select data-field="Certificate Available" class="input-field bg-white"><option value="Yes">Yes</option><option value="No">No</option></select></div>
+                    <div class="md:col-span-2 lg:col-span-3"><label class="input-label">Main Responsibilities (at least 5 points)</label><textarea data-field="Responsibilities" rows="3" class="input-field bg-white"></textarea></div>
+                    <div class="md:col-span-2 lg:col-span-3"><label class="input-label">Professional Achievements</label><input type="text" data-field="Achievements" class="input-field bg-white"></div>
+                </div>
+            `;
+            container.appendChild(div);
+        }
+
+        function addEducation() {
+            eduCount++;
+            const container = document.getElementById('educationContainer');
+            const div = document.createElement('div');
+            div.className = 'education-item bg-slate-50 p-4 rounded-xl border border-slate-200';
+            div.innerHTML = `
+                <div class="flex justify-between items-center mb-3">
+                    <div class="text-xs font-bold text-euBlue uppercase tracking-wide">Education #${eduCount}</div>
+                    <button type="button" onclick="this.closest('.education-item').remove()" class="text-xs text-red-500 hover:underline font-medium">
+                        <i class="fa-solid fa-trash"></i> Remove
+                    </button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                    <div><label class="input-label">Degree / Certificate Name</label><input type="text" data-field="Degree" class="input-field bg-white"></div>
+                    <div><label class="input-label">School / College / University Name</label><input type="text" data-field="Institute" class="input-field bg-white"></div>
+                    <div><label class="input-label">Board / University</label><input type="text" data-field="Board/University" class="input-field bg-white"></div>
+                    <div><label class="input-label">City</label><input type="text" data-field="City" class="input-field bg-white"></div>
+                    <div><label class="input-label">Country</label><input type="text" data-field="Country" class="input-field bg-white"></div>
+                    <div><label class="input-label">Starting Year</label><input type="text" data-field="Starting Year" class="input-field bg-white"></div>
+                    <div><label class="input-label">Completion Year</label><input type="text" data-field="Completion Year" class="input-field bg-white"></div>
+                    <div><label class="input-label">Grade / Division / CGPA</label><input type="text" data-field="Grade/CGPA" class="input-field bg-white"></div>
+                    <div><label class="input-label">Major Subject / Specialization</label><input type="text" data-field="Major" class="input-field bg-white"></div>
+                </div>
+            `;
+            container.appendChild(div);
+        }
+
+        function compileFormData() {
+            const form = document.getElementById('europassForm');
+            const lines = [];
+            lines.push('*EUROPASS CV / RESUME — CLIENT FORM*');
+            lines.push('===================================');
+
+            // Standard named fields
+            const formData = new FormData(form);
+            const skip = ['skill_cb', 'format_cb', 'service_cb'];
+            for (let [key, value] of formData.entries()) {
+                if (!skip.includes(key) && value.trim() !== '') {
+                    lines.push(`*${key}:* ${value.trim()}`);
+                }
+            }
+
+            // Work Experience
+            lines.push('\n*--- WORK EXPERIENCE ---*');
+            document.querySelectorAll('.experience-item').forEach((item, idx) => {
+                lines.push(`\nJob #${idx + 1}:`);
+                item.querySelectorAll('[data-field]').forEach(el => {
+                    if (el.value.trim() !== '') {
+                        lines.push(`  - ${el.dataset.field}: ${el.value.trim()}`);
+                    }
+                });
+            });
+
+            // Education
+            lines.push('\n*--- EDUCATION ---*');
+            document.querySelectorAll('.education-item').forEach((item, idx) => {
+                lines.push(`\nEducation #${idx + 1}:`);
+                item.querySelectorAll('[data-field]').forEach(el => {
+                    if (el.value.trim() !== '') {
+                        lines.push(`  - ${el.dataset.field}: ${el.value.trim()}`);
+                    }
+                });
+            });
+
+            // Skills checkboxes
+            const skills = Array.from(document.querySelectorAll('input[name="skill_cb"]:checked')).map(cb => cb.value);
+            if (skills.length > 0) {
+                lines.push(`\n*Selected Skills:* ${skills.join(', ')}`);
+            }
+
+            // Format checkboxes
+            const formats = Array.from(document.querySelectorAll('input[name="format_cb"]:checked')).map(cb => cb.value);
+            if (formats.length > 0) {
+                lines.push(`*Required Format:* ${formats.join(', ')}`);
+            }
+
+            // Additional Services checkboxes
+            const services = Array.from(document.querySelectorAll('input[name="service_cb"]:checked')).map(cb => cb.value);
+            if (services.length > 0) {
+                lines.push(`*Additional Services Requested:* ${services.join(', ')}`);
+            }
+
+            // Passport Photo Status
+            const photoInput = document.getElementById('passportPhoto');
+            if (photoInput && photoInput.files.length > 0) {
+                lines.push(`*Passport Size Photo:* Selected (${photoInput.files[0].name}) - Will attach in chat/email`);
+            }
+
+            return lines.join('\n');
+        }
+
+        function sendViaWhatsApp() {
+            const text = compileFormData();
+            const phone = '966577098319';
+            const url = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+            window.open(url, '_blank');
+            showToast('Opening WhatsApp with your CV details...');
+        }
+
+        function sendViaEmail() {
+            const text = compileFormData().replace(/\*/g, '');
+            const email = 'europasscvresume@gmail.com';
+            const fullName = document.querySelector('input[name="Full Name"]').value || 'New Client';
+            const subject = `Europass CV Order - ${fullName}`;
+            const url = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
+            window.location.href = url;
+            showToast('Opening your email app...');
+        }
+
+        function copyFormDetails() {
+            const text = compileFormData().replace(/\*/g, '');
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast('All form details copied to clipboard!');
+        }
+    </script>
+
+    <!-- Google Translate Automatic Multi-Language Support -->
+    <script type="text/javascript">
+        // Built-in instant translations for English, Urdu, Pashto, and Sindhi
+        const instantTranslations = {
+            en: {
+                dir: 'ltr',
+                heroTitle: 'EUROPASS CV / RESUME',
+                heroSubtitle: 'Complete Client Information Form',
+                heroDesc: 'Please provide the information below so we can design your professional European / Europass CV. For any field that does not apply to you, simply enter N/A. Once completed, click Send via WhatsApp or Send via Email at the bottom of the form.',
+                sections: [
+                    'Personal Information',
+                    'Passport & Work Status',
+                    'Career Objective',
+                    'Work Experience',
+                    'Education & Qualification',
+                    'Professional Training & Certifications',
+                    'Language Skills',
+                    'Professional Skills',
+                    'Digital & Computer Skills',
+                    'Driving Licence',
+                    'Additional Information',
+                    'Professional Profile (Summary)',
+                    'Documents Required Checklist',
+                    'CV Language & Format',
+                    'Additional Services Available'
+                ]
+            },
+            ur: {
+                dir: 'rtl',
+                heroTitle: 'یوروپاس سی وی / ریزیومے',
+                heroSubtitle: 'مکمل کلائنٹ انفارمیشن فارم',
+                heroDesc: 'براہِ کرم اپنی پروفیشنل یورپین / یوروپاس سی وی بنانے کے لیے درج ذیل معلومات فراہم کریں۔ جو معلومات آپ پر لاگو نہیں ہوتیں، وہاں N/A لکھ دیں۔ فارم مکمل کرنے کے بعد نیچے واٹس ایپ یا ای میل کے بٹن پر کلک کریں۔',
+                sections: [
+                    'ذاتی معلومات',
+                    'پاسپورٹ اور ورک اسٹیٹس',
+                    'ملازمت کا مقصد',
+                    'ملازمت کا تجربہ',
+                    'تعلیمی قابلیت',
+                    'پروفیشنل کورسز اور سرٹیفکیٹس',
+                    'زبانوں کی معلومات',
+                    'پیشہ ورانہ مہارتیں',
+                    'کمپیوٹر اور ڈیجیٹل مہارتیں',
+                    'ڈرائیونگ لائسنس',
+                    'اضافی معلومات',
+                    'مختصر تعارف (پروفیشنل پروفائل)',
+                    'ضروری دستاویزات کی فہرست',
+                    'سی وی کی زبان اور فارمیٹ',
+                    'مزید دستیاب سروسز'
+                ]
+            },
+            ps: {
+                dir: 'rtl',
+                heroTitle: 'یوروپاس سي وي / ریزیومې',
+                heroSubtitle: 'د مراجعینو بشپړ معلوماتو فورمه',
+                heroDesc: 'مهرباني وکړئ د خپل مسلکي اروپایی / یوروپاس سي وي جوړولو لپاره لاندې معلومات چمتو کړئ. هغه برخې چې تاسو پورې اړه نلري، هلته N/A ولیکئ. د بشپړولو وروسته لاندې د واټساپ یا ایمیل تڼۍ کلیک کړئ.',
+                sections: [
+                    'شخصي معلومات',
+                    'پاسپورټ او د کار حالت',
+                    'د دندې موخه',
+                    'د کار تجربه',
+                    'تعلیمي وړتیا',
+                    'مسلکي کورسونه او سندونه',
+                    'د ژبو مهارتونه',
+                    'مسلکي مهارتونه',
+                    'کمپیوټر او ډیجیټل مهارتونه',
+                    'د موټر چلولو جواز',
+                    'اضافي معلومات',
+                    'لنډ پیژندنه (مسلکي پروفایل)',
+                    'د اړینو اسنادو لیست',
+                    'د سي وي ژبه او بڼه',
+                    'نور شته خدمات'
+                ]
+            },
+            sd: {
+                dir: 'rtl',
+                heroTitle: 'يوروپاس سي وي / ريزيومي',
+                heroSubtitle: 'مڪمل ڪلائنٽ انفارميشن فارم',
+                heroDesc: 'مهرباني ڪري پنهنجي پروفيشنل يورپي / يوروپاس سي وي ٺاهڻ لاءِ هيٺ ڏنل معلومات ڏيو. جيڪا معلومات توهان سان لاڳو نٿي ٿئي، اتي N/A لکو. فارم مڪمل ڪرڻ کان پوءِ هيٺ واٽس ايپ يا اي ميل بٽڻ تي ڪلڪ ڪريو.',
+                sections: [
+                    'ذاتي معلومات',
+                    'پاسپورٽ ۽ ورڪ اسٽيٽس',
+                    'نوڪري جو مقصد',
+                    'نوڪري جو تجربو',
+                    'تعليمي قابليت',
+                    'پروفيشنل ڪورسز ۽ سرٽيفڪيٽس',
+                    'ٻولين جي ڄاڻ',
+                    'پيشه ورانه مهارتون',
+                    'ڪمپيوٽر ۽ ڊجيٽل مهارتون',
+                    'ڊرائيونگ لائسنس',
+                    'اضافي معلومات',
+                    'مختصر تعارف (پروفيشنل پروفائل)',
+                    'ضروري دستاويزن جي لسٽ',
+                    'سي وي جي ٻولي ۽ فارميٽ',
+                    'وڌيڪ دستياب سروسز'
+                ]
+            },
+            ar: {
+                dir: 'rtl',
+                heroTitle: 'السيرة الذاتية يوروباس',
+                heroSubtitle: 'نموذج معلومات العميل الكامل',
+                heroDesc: 'يرجى تقديم المعلومات أدناه حتى نتمكن من تصميم سيرتك الذاتية الأوروبية الاحترافية. لأي حقل لا ينطبق عليك، اكتب N/A فقط. بعد الانتهاء، انقر على إرسال عبر واتساب أو البريد الإلكتروني في أسفل النموذج.',
+                sections: [
+                    'المعلومات الشخصية',
+                    'جواز السفر وحالة العمل',
+                    'الهدف الوظيفي',
+                    'الخبرة العملية',
+                    'التعليم والمؤهلات',
+                    'التدريب المهني والشهادات',
+                    'المهارات اللغوية',
+                    'المهارات المهنية',
+                    'مهارات الحاسوب والرقمنة',
+                    'رخصة القيادة',
+                    'معلومات إضافية',
+                    'الملف الشخصي المهني (ملخص)',
+                    'قائمة المستندات المطلوبة',
+                    'لغة وتنسيق السيرة الذاتية',
+                    'الخدمات الإضافية المتاحة'
+                ]
+            },
+            hi: {
+                dir: 'ltr',
+                heroTitle: 'यूरोपास सीवी / रिज्यूमे',
+                heroSubtitle: 'पूर्ण क्लाइंट सूचना फॉर्म',
+                heroDesc: 'कृपया नीचे दी गई जानकारी प्रदान करें ताकि हम आपका पेशेवर यूरोपीय / यूरोपास सीवी डिज़ाइन कर सकें। जो जानकारी आप पर लागू नहीं होती, वहां N/A लिखें। फॉर्म पूरा होने के बाद नीचे व्हाट्सएप या ईमेल बटन पर क्लिक करें।',
+                sections: [
+                    'व्यक्तिगत जानकारी',
+                    'पासपोर्ट और कार्य स्थिति',
+                    'करियर उद्देश्य',
+                    'कार्य अनुभव',
+                    'शिक्षा और योग्यता',
+                    'पेशेवर प्रशिक्षण और प्रमाण पत्र',
+                    'भाषा कौशल',
+                    'पेशेवर कौशल',
+                    'डिजिटल और कंप्यूटर कौशल',
+                    'ड्राइविंग लाइसेंस',
+                    'अतिरिक्त जानकारी',
+                    'पेशेवर प्रोफ़ाइल (सारांश)',
+                    'आवश्यक दस्तावेज़ों की सूची',
+                    'सीवी भाषा और प्रारूप',
+                    'अतिरिक्त सेवाएं उपलब्ध हैं'
+                ]
+            },
+            de: {
+                dir: 'ltr',
+                heroTitle: 'EUROPASS LEBENSLAUF',
+                heroSubtitle: 'Vollständiges Kundeninformationsformular',
+                heroDesc: 'Bitte geben Sie die folgenden Informationen an, damit wir Ihren professionellen europäischen / Europass-Lebenslauf erstellen können. Für Felder, die nicht auf Sie zutreffen, tragen Sie bitte N/A ein. Klicken Sie anschließend unten auf Per WhatsApp senden oder Per E-Mail senden.',
+                sections: [
+                    'Persönliche Daten',
+                    'Reisepass & Arbeitsstatus',
+                    'Berufsziel',
+                    'Berufserfahrung',
+                    'Ausbildung & Qualifikation',
+                    'Berufliche Weiterbildung & Zertifikate',
+                    'Sprachkenntnisse',
+                    'Berufliche Fähigkeiten',
+                    'Digitale & Computerkenntnisse',
+                    'Führerschein',
+                    'Zusätzliche Informationen',
+                    'Berufsprofil (Zusammenfassung)',
+                    'Erforderliche Dokumente',
+                    'Lebenslauf-Sprache & Format',
+                    'Zusätzliche verfügbare Dienstleistungen'
+                ]
+            },
+            fr: {
+                dir: 'ltr',
+                heroTitle: 'CV / RÉSUMÉ EUROPASS',
+                heroSubtitle: 'Formulaire complet d\'informations client',
+                heroDesc: 'Veuillez fournir les informations ci-dessous afin que nous puissions concevoir votre CV européen / Europass professionnel. Pour tout champ qui ne s\'applique pas, inscrivez simplement N/A. Une fois terminé, cliquez sur Envoyer via WhatsApp ou Envoyer par e-mail en bas du formulaire.',
+                sections: [
+                    'Informations personnelles',
+                    'Passeport et statut de travail',
+                    'Objectif professionnel',
+                    'Expérience professionnelle',
+                    'Éducation et qualification',
+                    'Formations professionnelles et certifications',
+                    'Compétences linguistiques',
+                    'Compétences professionnelles',
+                    'Compétences numériques et informatiques',
+                    'Permis de conduire',
+                    'Informations supplémentaires',
+                    'Profil professionnel (Résumé)',
+                    'Liste des documents requis',
+                    'Langue et format du CV',
+                    'Services supplémentaires disponibles'
+                ]
+            },
+            it: {
+                dir: 'ltr',
+                heroTitle: 'CV / CURRICULUM EUROPASS',
+                heroSubtitle: 'Modulo completo informazioni cliente',
+                heroDesc: 'Fornisci le informazioni qui sotto affinché possiamo realizzare il tuo CV europeo / Europass professionale. Per i campi non applicabili, inserisci N/A. Una volta completato, clicca su Invia tramite WhatsApp o Invia tramite Email in fondo al modulo.',
+                sections: [
+                    'Informazioni personali',
+                    'Passaporto e stato lavorativo',
+                    'Obiettivo professionale',
+                    'Esperienza lavorativa',
+                    'Istruzione e qualifica',
+                    'Formazione professionale e certificazioni',
+                    'Competenze linguistiche',
+                    'Competenze professionali',
+                    'Competenze digitali e informatiche',
+                    'Patente di guida',
+                    'Informazioni aggiuntive',
+                    'Profilo professionale (Riepilogo)',
+                    'Elenco documenti richiesti',
+                    'Lingua e formato del CV',
+                    'Servizi aggiuntivi disponibili'
+                ]
+            },
+            es: {
+                dir: 'ltr',
+                heroTitle: 'CV / CURRÍCULUM EUROPASS',
+                heroSubtitle: 'Formulario completo de información del cliente',
+                heroDesc: 'Proporcione la siguiente información para que podamos diseñar su CV europeo / Europass profesional. Para cualquier campo que no aplique, escriba N/A. Al finalizar, haga clic en Enviar por WhatsApp o Enviar por correo electrónico al final del formulario.',
+                sections: [
+                    'Información personal',
+                    'Pasaporte y estado laboral',
+                    'Objetivo profesional',
+                    'Experiencia laboral',
+                    'Educación y calificación',
+                    'Formación profesional y certificaciones',
+                    'Idiomas',
+                    'Habilidades profesionales',
+                    'Habilidades digitales e informáticas',
+                    'Licencia de conducir',
+                    'Información adicional',
+                    'Perfil profesional (Resumen)',
+                    'Lista de documentos requeridos',
+                    'Idioma y formato del CV',
+                    'Servicios adicionales disponibles'
+                ]
+            }
+        };
+
+        function changeInstantLanguage(lang) {
+            const data = instantTranslations[lang] || instantTranslations.en;
+            document.documentElement.setAttribute('dir', data.dir);
+            document.getElementById('heroTitle').textContent = data.heroTitle;
+            document.getElementById('heroSubtitle').textContent = data.heroSubtitle;
+            document.getElementById('heroDesc').textContent = data.heroDesc;
+
+            const sectionHeadings = document.querySelectorAll('#europassForm .form-card h3');
+            sectionHeadings.forEach((h3, index) => {
+                if (data.sections[index]) {
+                    h3.textContent = data.sections[index];
+                }
+            });
+
+            showToast(lang === 'en' ? 'Language set to English' : 'Language changed successfully!');
+        }
+    </script>
+</body>
+</html>
